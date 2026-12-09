@@ -6,10 +6,7 @@ import tagRegistry from './data/tags.json';
 /**
  * Project tags are a controlled vocabulary, not free text. They were free text
  * until Sept 2026 and drifted to 110 labels across 68 projects — `PHP 8.3`,
- * `PHP 8.1`, `PHP 7.3+` and `PHP` were four separate tags, so a reader looking
- * for PHP work found a third of it. Validating against the registry means a
- * typo or a new spelling fails the build instead of silently becoming tag 111.
- *
+ * `PHP 8.1`, `PHP 7.3+` and `PHP` were four separate tags
  * Frontmatter carries the human-readable LABEL ("C++"); `src/data/tags.json`
  * maps that to the URL slug. Adding a tag means adding a row there first.
  */
@@ -21,9 +18,7 @@ const TAG_KINDS = ['tech', 'discipline', 'subject'] as const;
  * missing field or a mistyped category fails the build instead of shipping a
  * broken section.
  *
- * Astro writes JSON Schema files to `.astro/collections/` on each build —
- * point your editor's `json.schemas` setting at those for autocomplete while
- * editing the JSON files in src/data/.
+ * Astro writes JSON Schema files to `.astro/collections/` on each build.
  *
  * Ordering note: getCollection() returns file()-loaded entries sorted by id,
  * which discards the order of the JSON array. Anything order-sensitive carries
@@ -44,11 +39,7 @@ const CATEGORIES = [
 ] as const;
 
 /**
- * The context a project was made in — a different question from the discipline
- * `category` records, so the two are separate axes rather than one flattened
- * list. Mods are deliberately their own value rather than folded into game or
- * art work: they ship into someone else's game and community, and that is what
- * distinguishes them, not their craft.
+ * The context a project was made in, distinct from `category` records, so the two are separate axes. Mods are deliberately their own value rather than folded into games
  */
 const TRACKS = [
   'professional',
@@ -87,17 +78,13 @@ const projects = defineCollection({
       year: z.number().int().min(1990).max(2100),
       /**
        * True when `year` is a best estimate rather than a sourced date, and
-       * renders as "c. 2015". Much of the pre-2017 work predates any record
-       * that survives; saying so is better than implying a precision we don't
-       * have. Evidence for every date is in scripts/project-dating.json.
+       * renders as "c. 2015". Much of the pre-2017 work predates any system I have for tracking dates, so the archive is full of guesses.
        */
       yearApprox: z.boolean().default(false),
       /** The context the work was made in. See TRACKS above. */
       track: z.enum(TRACKS),
       /**
-       * Optional pin, ascending, applied only within a year. Most projects
-       * don't need one — `year` and then title order is enough. Set it to
-       * force a specific project to the head of its year.
+       * Optional pin, ascending, applied only within a year.
        */
       order: z.number().int().nonnegative().optional(),
       /**
@@ -117,25 +104,23 @@ const projects = defineCollection({
         .default([]),
       /**
        * Marks a long-form write-up. Drives the "Case study" label, a reading
-       * estimate, and — once there are enough headings — a table of contents.
+       * estimate, and once there are enough headings, a table of contents.
        * Everything else about the entry is unchanged; this only affects how
        * the detail page is presented.
        */
       /**
        * Still being built. `year` stays for sorting; the label reads "In
        * development" instead. `yearApprox` says "I am unsure which year this
-       * was", which is a different claim from "this is not finished" — an
-       * unreleased game printed as "c. 2026" reads as a guess about the past
-       * rather than work in progress.
+       * was", which is a different claim from "this is not finished"
        */
       ongoing: z.boolean().default(false),
       caseStudy: z.boolean().default(false),
       /** Must exist in src/data/tags.json. See TAG_LABELS above. */
       tags: z.array(z.enum(TAG_LABELS)).default([]),
       /**
-       * Attribution for artwork that isn't Patrick's. Rendered wherever the
-       * image is shown, so a commissioned piece can headline a project without
-       * implying he made it.
+       * Attribution for artwork that isn't mine. Rendered wherever the
+       * image is shown, so a commissioned piece can headline a project without implying I made it.
+       * Very useful for game artwork or video thumbnails, where the work may not be mine but I want to show it in context.
        */
       imageCredit: z
         .object({
@@ -146,8 +131,7 @@ const projects = defineCollection({
         .optional(),
       links,
       /**
-       * Optional. A project with nothing to show yet still earns a tile — it
-       * renders as a titled panel and, if it has a write-up, links to its page.
+       * Optional. A project with nothing to show yet still needs a title.
        */
       media: z
         .discriminatedUnion('type', [
@@ -212,21 +196,18 @@ const pages = defineCollection({
   schema: z.object({
     title: z.string(),
     /**
-     * A resumé-length version of the page body. about.md renders in full in the
-     * homepage About section, where four paragraphs are right; the printable
-     * resumé uses this instead, where they are not. Omitted, /resume falls back
+     * A résumé-length version of the page body. about.md renders in full in the
+     * homepage About section. The printable résumé uses this instead, where they are not. Omitted, /resume falls back
      * to the full body.
      */
     summary: z.string().optional(),
   }),
 });
 
-/** Shared shape for the two resumé timelines. */
+/** Shared shape for the two résumé timelines. */
 /**
  * A bullet point. A bare string appears everywhere. The object form exists for
- * lines that belong on the site but not on paper — an honest aside reads as
- * candour on a page someone chose to visit, and as an argument against yourself
- * in a stack of forty resumés.
+ * lines that belong on the site but not "on paper".
  */
 const highlight = z.union([
   z.string(),
@@ -245,8 +226,8 @@ const timelineEntry = z.object({
   /**
    * Machine-readable bounds for the same span `period` describes in prose.
    * `end` omitted means the role is current. These drive the printable
-   * resumé's history window and the structured data — `period` stays the
-   * only thing rendered, so the two can never disagree on screen.
+   * résumé's history window and the structured data — `period` stays the
+   * only thing rendered.
    */
   start: z.string().regex(/^\d{4}(-\d{2})?$/, 'Expected YYYY or YYYY-MM'),
   end: z.string().regex(/^\d{4}(-\d{2})?$/, 'Expected YYYY or YYYY-MM').optional(),
@@ -257,22 +238,18 @@ const timelineEntry = z.object({
   credentialUrl: z.url().optional(),
   /**
    * Technical/professional roles. The site lists every entry (the most recent
-   * few up front, the rest behind a toggle); the printable resumé at /resume
+   * few up front, the rest behind a toggle); the printable résumé at /resume
    * shows only the entries flagged here.
    */
   technical: z.boolean().default(false),
   /**
-   * Editorial suppression for the printed resumé, and deliberately a separate
-   * question from `technical`: that one asks what a role *is*, this one asks
-   * whether you want it on paper. Applied after the history window is worked
-   * out, so hiding an entry removes it rather than pulling an older one in to
-   * take its place.
+   * Editorial suppression for the printed résumé
    */
   printable: z.boolean().default(true),
   /**
-   * Replaces `period` on the printed resumé only. Lets one entry cover the span
-   * that two entries describe on the site — a promotion inside the same company
-   * is worth two rows on a timeline and one row on a resumé.
+   * Replaces `period` on the printed résumé only. Lets one entry cover the span
+   * that two entries describe on the site. A promotion inside the same company
+   * is worth two rows on a timeline and one row on a résumé.
    */
   printPeriod: z.string().optional(),
 });
@@ -298,7 +275,7 @@ const certifications = defineCollection({
       issued: z.string().regex(/^\d{4}-\d{2}$/, 'Expected a YYYY-MM month'),
       /**
        * Lapsed credentials stay on the site — the training still counts — and
-       * are labelled as expired rather than removed.
+       * are labeled as expired rather than removed.
        */
       expires: z.string().regex(/^\d{4}-\d{2}$/, 'Expected a YYYY-MM month').optional(),
       credentialId: z.string().optional(),
@@ -307,7 +284,7 @@ const certifications = defineCollection({
     }),
 });
 
-/** Recognitions rather than credentials: community awards, cadet honours. */
+/** Recognitions rather than credentials: community awards, cadet honors. */
 const awards = defineCollection({
   loader: file('src/data/awards.json'),
   schema: ({ image }) =>
@@ -330,7 +307,7 @@ const skills = defineCollection({
     label: z.string(),
     items: z.array(z.string()).min(1),
     /**
-     * The subset to print at /resume. A printed resumé is read in about six
+     * The subset to print at /resume. A printed résumé is read in about six
      * seconds, so it wants the relevant dozen rather than the honest seventy —
      * but the site keeps the full list, because the full list is true. Omit
      * this and the group prints every item in `items`.
@@ -353,13 +330,10 @@ const interests = defineCollection({
  * A page written for one kind of job application, at /for/<id>/.
  *
  * Job postings for engineering roles tend to ask for depth in a handful of
- * named domains rather than everything at once. The archive answers "what has
- * he made"; this answers "does the work map onto what we asked for", which is
- * a different question and one a reader should not have to do themselves.
+ * named domains rather than everything at once.
  *
  * These began as unlisted application links and are now public: they are linked
- * from the homepage after the archive, indexed, and in the sitemap. Write them
- * for a stranger who arrived from a search, not for one named employer.
+ * from the homepage after the archive, indexed, and in the sitemap.
  */
 const roles = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/roles' }),
@@ -370,9 +344,7 @@ const roles = defineCollection({
     /** One line for the card that links here from the homepage. */
     blurb: z.string(),
     /**
-     * The meta description. Deliberately separate from `intro`: the intro
-     * addresses someone already on the page, a meta description has to say
-     * whose page it is and what is on it to a stranger reading a search result.
+     * The meta description.
      */
     description: z.string(),
     intro: z.string(),
@@ -390,9 +362,7 @@ const roles = defineCollection({
       )
       .min(1),
     /**
-     * What he cannot claim for this role. Kept as data rather than prose so it
-     * is a deliberate list someone has to edit, not a paragraph that quietly
-     * rots as the gaps close.
+     * What the role lacks or is less experienced in.
      */
     gaps: z.array(z.string()).default([]),
   }),
@@ -405,10 +375,8 @@ const tags = defineCollection({
     id: z.string(),
     label: z.string(),
     /**
-     * `tech` is anything you would list as a technology; `discipline` is what
-     * he did; `subject` is what the work was about. The split lets a page about
-     * engineering capability show the first two and leave the franchise names
-     * out of it.
+     * `tech` is anything you would list as a technology; `discipline` is what was done; `subject` is what the work was about. The split lets a page about
+     * engineering capability show the first two and leave the franchise names out of it.
      */
     kind: z.enum(TAG_KINDS),
   }),

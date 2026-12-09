@@ -58,11 +58,7 @@ img { max-width: 100%; height: auto; }
 }
 
 /* ---------------------------------------------------------------------------
-   Rendered Markdown, shared by blog posts and project write-ups. These lived
-   scoped in each page and had already drifted apart; the project page had no
-   h3 rule at all, which a table of contents surfacing h3s would have exposed.
-   No remark/rehype plugins are configured, so this is the whole tag set the
-   default pipeline can produce.
+   Rendered Markdown, shared by blog posts and project write-ups.
    ------------------------------------------------------------------------- */
 
 .prose { margin-top: 2rem; }

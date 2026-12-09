@@ -1,7 +1,7 @@
 ---
 title: "patrickbarnhardt.info (2026 rebuild)"
 category: "web"
-summary: "The current version of this portfolio: an Astro rebuild that turns years of static HTML, project media and resumé history into structured, maintainable content."
+summary: "The current version of this portfolio: an Astro rebuild that turns years of static HTML, project media and résumé history into structured, maintainable content."
 track: "independent"
 year: 2026
 order: 0
@@ -22,9 +22,9 @@ around content that can grow without hand-editing every page.
 
 ## What changed
 
-Projects, work history, certifications and the rest of the resumé now live in
+Projects, work history, certifications and the rest of the résumé now live in
 validated Markdown and JSON collections. Astro turns those sources into a
-fully static site, including individual project pages, a printable resumé, an
+fully static site, including individual project pages, a printable résumé, an
 RSS feed and social-sharing metadata. The project archive can be filtered by
 discipline and context without hiding the older work that documents how the
 portfolio evolved.

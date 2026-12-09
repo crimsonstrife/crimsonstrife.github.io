@@ -68,4 +68,4 @@ Everything above links to the archive, where each project lists the
 technologies it used. The tags are links too, so if you want every project that
 touched a particular thing, that is one click from any of them.
 
-If it is easier to skim on paper, the [printable resumé](/resume) is two pages.
+If it is easier to skim on paper, the [printable résumé](/resume) is two pages.

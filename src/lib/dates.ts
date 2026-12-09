@@ -11,8 +11,8 @@ export function formatMonth(value?: string): string {
   });
 }
 
-/** Year alone. The printed resumé lists credentials by year — the month adds
- *  a line-wrap per entry and nothing a reader of a resumé is looking for. */
+/** Year alone. The printed résumé lists credentials by year — the month adds
+ *  a line-wrap per entry and nothing a reader of a résumé is looking for. */
 export function formatYearOnly(value?: string): string {
   return value ? value.slice(0, 4) : '';
 }

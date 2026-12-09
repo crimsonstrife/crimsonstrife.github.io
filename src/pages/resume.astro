@@ -12,7 +12,7 @@ const [about] = await getCollection('pages', (entry) => entry.id === 'about');
 const { Content: Bio } = about ? await render(about) : { Content: null };
 const profile = about?.data.summary;
 
-// Roles that belong on a printed resumé, trimmed to a sensible history window.
+// Roles that belong on a printed résumé, trimmed to a sensible history window.
 // `printable` is applied *after* the window is chosen: suppressing a role should
 // shorten the printed history, not quietly pull an older role in to replace it.
 const experience = resumeHistory(
@@ -20,7 +20,7 @@ const experience = resumeHistory(
   site.resume
 ).filter((entry) => entry.data.printable);
 // Same `technical` filter as the roles above: a high-school diploma is not
-// something a resumé lists once there is a degree above it.
+// something a résumé lists once there is a degree above it.
 const education = (await getCollection('education'))
   .filter((entry) => entry.data.technical && entry.data.printable)
   .sort(byOrder);
@@ -30,8 +30,8 @@ const skills = (await getCollection('skills')).sort(byOrder);
 ---
 
 <BaseLayout
-  title={`Resumé | ${site.name}`}
-  description={`Resumé of ${site.name} — software development, Salesforce, web platforms and Unreal Engine work in Charlotte, North Carolina.`}
+  title={`Résumé | ${site.name}`}
+  description={`Résumé of ${site.name} — software development, Salesforce, web platforms and Unreal Engine work in Charlotte, North Carolina.`}
   ogType="profile"
 >
   <article class="sheet">
@@ -47,8 +47,6 @@ const skills = (await getCollection('skills')).sort(byOrder);
     {(profile || Bio) && (
       <section class="bio">
         <h2>Profile</h2>
-        {/* The full About body runs four paragraphs, which is right on the
-            homepage and long on a printed page. `summary` wins where it exists. */}
         {profile ? <p>{profile}</p> : Bio ? <Bio /> : null}
       </section>
     )}
@@ -135,7 +133,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
 
   .contact {
     margin-top: 0.5rem;
-    font-family: var(--font-ui);
+    font-family: var(--font-ui),sans-serif;
     font-size: 0.9rem;
     color: var(--color-muted);
     display: flex;
@@ -160,7 +158,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
 
   h3 { font-size: 1rem; text-transform: capitalize; }
 
-  .meta { font-family: var(--font-ui); font-size: 0.85rem; color: var(--color-muted); }
+  .meta { font-family: var(--font-ui),sans-serif; font-size: 0.85rem; color: var(--color-muted); }
 
   .entry p:last-child { margin-top: 0.4rem; font-size: 0.95rem; }
 
@@ -195,9 +193,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
     header { border-bottom-color: #000; padding-bottom: 0.45rem; }
     a { color: #000; text-decoration: none; }
 
-    /* Type stays at a readable ~10pt; the space between things is what gives.
-       Shrinking the font is the tempting lever and the wrong one — a resumé
-       nobody can read at arm's length has not been simplified. */
+    /* Type stays at a readable ~10pt; */
     h1 { font-size: 1.45rem; }
     .bio :global(p), .entry p, .points, .plain, .skills { font-size: 0.8rem; }
     .bio :global(p), .entry p { line-height: 1.35; }

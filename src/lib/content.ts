@@ -20,7 +20,7 @@ export type Highlight = string | { text: string; print: boolean };
 
 /**
  * The bullets one medium should show. The site shows every bullet; the printed
- * resumé drops the ones marked `print: false`. Both read the same list, so
+ * résumé drops the ones marked `print: false`. Both read the same list, so
  * editing a bullet can never leave a stale copy behind on the other surface.
  */
 export function highlightsFor(highlights: Highlight[], medium: 'site' | 'print'): string[] {
@@ -40,8 +40,7 @@ const WORDS_PER_MINUTE = 200;
  * The body arrives with frontmatter already stripped, but Markdown syntax and
  * link URLs are still in the string, so the count runs a few percent high.
  * That is well inside the noise of any reading estimate and not worth a second
- * pass to correct. Rounds up, because a "2 min read" that takes four is a
- * worse lie than one that takes ninety seconds.
+ * pass to correct. Rounds up.
  */
 export function readingTime(body?: string): number {
   const words = stripComments(body ?? '').trim().split(/\s+/).filter(Boolean).length;
@@ -53,7 +52,7 @@ interface DatedEntry {
 }
 
 /**
- * Picks the roles that belong on the printable resumé.
+ * Picks the roles that belong on the printable résumé.
  *
  * Two rules, whichever reaches further back: always show at least
  * `minEntries` roles, and keep going until the printed history spans at
@@ -62,7 +61,7 @@ interface DatedEntry {
  * and both numbers live in src/data/site.json so the window can be retuned
  * without touching this file.
  *
- * Entries are assumed pre-filtered to the ones eligible for the resumé and
+ * Entries are assumed pre-filtered to the ones eligible for the résumé and
  * are sorted most-recent-first here by their `order` key. If the history is
  * shorter than `minYears`, every eligible entry is returned rather than
  * padding with roles that do not exist.

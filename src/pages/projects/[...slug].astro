@@ -10,8 +10,8 @@ import { hasWriteup, readingTime } from '../../lib/content';
 
 /**
  * Only projects with an actual write-up get a page. A project with an empty
- * body stays a tile in the gallery — add prose to the Markdown file and its
- * page appears on the next build.
+ * body stays a tile in the gallery. The `hasWriteup` check is the same one used in the gallery page to
+ * filter the list of projects, so the two stay in sync.
  */
 export const getStaticPaths = async () => {
   const projects = await getCollection('projects');
@@ -35,9 +35,7 @@ const tagSlug = new Map(
 const { media, caseStudy, gallery } = project.data;
 
 /**
- * A case study earns the extra furniture: a reading estimate, a label, and —
- * only once there is enough structure to be worth navigating — a contents
- * list. Two headings is a page you just scroll.
+ * A case study is a long-form write-up that is expected to take a reader more than a few minutes to read. The reading time estimate is shown in the article header.
  */
 const minutes = caseStudy ? readingTime(project.body) : null;
 
@@ -164,9 +162,7 @@ const showToc = caseStudy && contents.length >= 3;
   }
 
   /*
-   * With a contents list the container widens just enough to hold it beside
-   * the article — the reading column itself stays 46rem either way.
-   * 46rem prose + 16rem contents + 3rem gap = 65rem.
+   * With a contents list the container widens just enough to hold it beside the article.
    */
   .project.has-toc {
     max-width: 65rem;
@@ -199,15 +195,14 @@ const showToc = caseStudy && contents.length >= 3;
     align-items: center;
     gap: 0.6rem;
     margin-top: 0.9rem;
-    font-family: var(--font-ui);
+    font-family: var(--font-ui),sans-serif;
     font-size: 0.8rem;
     color: var(--color-muted);
   }
 
-  /* Quieter than .category on purpose — a second bold uppercase accent line
-     directly under the title competes with it. */
+  /* Quieter than .category so the two are distinct. */
   .meta .badge {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.65rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -221,7 +216,7 @@ const showToc = caseStudy && contents.length >= 3;
   .meta .dot { color: var(--color-rule); }
 
   .category {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -236,7 +231,7 @@ const showToc = caseStudy && contents.length >= 3;
   .links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
 
   .links a {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -255,7 +250,7 @@ const showToc = caseStudy && contents.length >= 3;
 
   .credit {
     margin-top: 0.6rem;
-    font-family: var(--font-ui);
+    font-family: var(--font-ui),sans-serif;
     font-size: 0.78rem;
     color: var(--color-muted);
   }
@@ -267,7 +262,7 @@ const showToc = caseStudy && contents.length >= 3;
   .tags li { display: flex; }
 
   .tags a {
-    font-family: var(--font-ui);
+    font-family: var(--font-ui),sans-serif;
     font-size: 0.78rem;
     color: var(--color-muted);
     background: var(--color-surface-sunk);
@@ -284,7 +279,7 @@ const showToc = caseStudy && contents.length >= 3;
 
   .back { margin-top: 2.5rem; }
   .back a {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);

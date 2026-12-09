@@ -4,10 +4,8 @@ import type { APIRoute } from 'astro';
  * Generated rather than dropped in public/ so the sitemap URL always tracks
  * `site` in astro.config.mjs instead of drifting when the domain changes.
  *
- * On what the AI-crawler entries are actually worth: with no robots.txt at
- * all, everything is allowed by default, so these lines grant no access that
- * did not already exist. They are here to make the policy explicit and
- * reviewable, and because the crawlers are worth separating — the training
+ * On what the AI-crawler entries are actually worth: They are here to make the policy explicit and
+ * reviewable, and because the crawlers are worth separating. The training
  * crawlers (GPTBot, ClaudeBot) are a different decision from the search and
  * user-initiated ones (OAI-SearchBot, Claude-SearchBot, ChatGPT-User,
  * Claude-User) that decide whether this site can be cited in an answer.

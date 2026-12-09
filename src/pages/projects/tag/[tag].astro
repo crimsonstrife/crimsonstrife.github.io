@@ -11,8 +11,7 @@ import { byRecency, projectYear, hasWriteup } from '../../../lib/content';
  * render, are linked from the work they describe, and each one is a URL that can
  * be sent to someone or indexed on its own.
  *
- * Only tags with work behind them get a page — the registry is allowed to run
- * ahead of the projects.
+ * Only tags with work behind them get a page. A tag with no projects is not a page, and a project with no write-up is not a page.
  */
 export const getStaticPaths = async () => {
   const projects = await getCollection('projects');
@@ -87,7 +86,7 @@ const KIND_NOTE: Record<string, string> = {
   }
 
   .count {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -104,7 +103,7 @@ const KIND_NOTE: Record<string, string> = {
   .items > li:last-child { border-bottom: 0; }
 
   .year {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -121,7 +120,7 @@ const KIND_NOTE: Record<string, string> = {
   .also { list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
 
   .also li {
-    font-family: var(--font-ui);
+    font-family: var(--font-ui),sans-serif;
     font-size: 0.72rem;
     color: var(--color-muted);
     border: 1px solid var(--color-rule);
@@ -130,7 +129,7 @@ const KIND_NOTE: Record<string, string> = {
 
   .back { margin-top: 2.5rem; }
   .back a {
-    font-family: var(--font-display);
+    font-family: var(--font-display),sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: var(--tracking-label);

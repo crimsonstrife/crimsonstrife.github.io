@@ -4,7 +4,7 @@ import { getCollection } from 'astro:content';
 import site from '../data/site.json';
 
 export async function GET(context: APIContext) {
-  // The feed is a production artefact — drafts never appear in it.
+  // The feed is a production artifact.
   const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );

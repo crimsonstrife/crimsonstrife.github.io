@@ -41,8 +41,7 @@
   --color-dark: #262324;
   --color-dark-deep: #181617;
   /* Backdrop for a gallery tile that has no image yet. Tuned to match the
-     stage Sketchfab renders models against, so a 3D project without a captured
-     poster sits on the same ground as the ones beside it that have one. */
+     stage Sketchfab renders models against */
   --color-tile-empty: radial-gradient(circle at 50% 50%, #333333 0%, #272727 45%, #181818 100%);
 
   /* --- Type ------------------------------------------------------- */
