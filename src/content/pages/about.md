@@ -19,10 +19,10 @@ system to whoever it had just broken for, which is where most of my opinions
 about documentation come from.
 
 Away from that I run CrimsonStrife Games and build *One Man’s Poison*, a
-survival-horror game in Unreal Engine 5 — gameplay code in C++ and Blueprint,
+survival-horror game in Unreal Engine 5 - gameplay code in C++ and Blueprint,
 plus design, scoping, and briefing the specialists whose work I either can’t do
 myself, or need to delegate to focus on other things. It both is, and isn't a hobby, since I am bad about making my hobbies into work. But both are the
 same exercise: work out what the system actually has to do, then go from there.
 
-I'm open to conversations — about work, about a project, or about something
+I'm open to conversations - about work, about a project, or about something
 you're building.

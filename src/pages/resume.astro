@@ -31,7 +31,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
 
 <BaseLayout
   title={`Résumé | ${site.name}`}
-  description={`Résumé of ${site.name} — software development, Salesforce, web platforms and Unreal Engine work in Charlotte, North Carolina.`}
+  description={`Résumé of ${site.name} - software development, Salesforce, web platforms and Unreal Engine work in Charlotte, North Carolina.`}
   ogType="profile"
 >
   <article class="sheet">
@@ -86,7 +86,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
         {certifications.map((entry) => (
           <li>
             {entry.data.title}
-            {entry.data.issuer && <span class="meta"> — {entry.data.issuer}</span>}
+            {entry.data.issuer && <span class="meta"> - {entry.data.issuer}</span>}
             <span class="meta"> ({formatYearOnly(entry.data.issued)}{entry.data.expires && `, ${hasExpired(entry.data.expires) ? 'expired' : 'expires'} ${formatYearOnly(entry.data.expires)}`})</span>
           </li>
         ))}
@@ -99,7 +99,7 @@ const skills = (await getCollection('skills')).sort(byOrder);
         {awards.map((entry) => (
           <li>
             {entry.data.title}
-            <span class="meta"> — {entry.data.issuer}</span>
+            <span class="meta"> - {entry.data.issuer}</span>
             {entry.data.issued && <span class="meta"> ({formatYearOnly(entry.data.issued)})</span>}
           </li>
         ))}

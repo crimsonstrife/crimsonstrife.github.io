@@ -7,7 +7,7 @@ import { Icon } from 'astro-icon/components';
  * It has to be central rather than per-component: two copies would mean two
  * elements with id="lightbox", which is invalid markup. Anything that wants to
  * open it just renders a button carrying `data-lightbox-trigger` plus the
- * payload attributes below — a single delegated listener does the rest, so
+ * payload attributes below - a single delegated listener does the rest, so
  * this component and its callers never need to know about each other.
  *
  *   data-lightbox-trigger  presence marks the element as a trigger

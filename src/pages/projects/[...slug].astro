@@ -41,7 +41,7 @@ const minutes = caseStudy ? readingTime(project.body) : null;
 
 /**
  * A project's own artwork makes a far better share card than the site default.
- * Only image projects have something usable — a YouTube or Sketchfab entry has
+ * Only image projects have something usable - a YouTube or Sketchfab entry has
  * no local asset, so those fall back to the site card.
  */
 const shareImage =
@@ -56,7 +56,7 @@ const showToc = caseStudy && contents.length >= 3;
 
 <BaseLayout
   title={`${project.data.title} | ${site.name}`}
-  description={project.data.summary || `${project.data.title} — work by ${site.name}.`}
+  description={project.data.summary || `${project.data.title} - work by ${site.name}.`}
   image={shareImage}
   imageAlt={project.data.title}
 >

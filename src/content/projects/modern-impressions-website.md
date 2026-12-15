@@ -16,7 +16,7 @@ gallery:
   items:
     - image: "../../assets/images/portfolio/mi-section.jpg"
       alt: "The Net Promoter Score section and testimonial carousel on the Modern Impressions homepage"
-      caption: "The homepage section in context — gauge, benchmark ladder and the testimonial carousel below it, all rendered from the same API. Customer names and comments blurred."
+      caption: "The homepage section in context - gauge, benchmark ladder and the testimonial carousel below it, all rendered from the same API. Customer names and comments blurred."
     - image: "../../assets/images/portfolio/mi-triage.jpg"
       alt: "The support page's opening question with five choices"
       caption: "The support page opens with a question instead of a menu."
@@ -37,15 +37,15 @@ links:
 
 Modern Impressions sells and services office technology across the Carolinas.
 I was hired as an IT support technician in 2018, picked up webmaster duties along
-the way, and kept them until I left in March 2023 — which in a company that size
+the way, and kept them until I left in March 2023 - which in a company that size
 means you are the web team, the person who fixes the printer, and the one who
 gets asked why the contact form went quiet.
 
 ## The theme was not mine
 
 Worth saying plainly, because a portfolio makes it easy to imply otherwise. The
-theme was bought by the company, they hired a design firm to make it — `style.css` still credits Triad Web Design
-Service — the original version from them can actually be viewed for comparison [v1.0](https://github.com/ModernImpressions/MI-WPtheme/releases/tag/v1.0).
+theme was bought by the company, they hired a design firm to make it - `style.css` still credits Triad Web Design
+Service - the original version from them can actually be viewed for comparison [v1.0](https://github.com/ModernImpressions/MI-WPtheme/releases/tag/v1.0).
 My job was never really to redesign it, it was to keep it running and make it do things it couldn't. Everything below is work built onto that base.
 
 That constraint shaped most of what follows. I kept it updated and running but kept my additions modular,
@@ -74,7 +74,7 @@ update. There was no reality where that was going to be manually maintained, so 
 ### Reading the API
 
 A theme part calls the CEO Juice NPS endpoint for the company's record. What
-comes back isn't one score — it's the dealer alongside a set of benchmark
+comes back isn't one score - it's the dealer alongside a set of benchmark
 companies, each flagged with a `referenceData` boolean. The part walks the
 response, sorts our own row out from the reference rows, and renders the two
 differently: our score drives the gauge, the references become a ranked ladder
@@ -94,7 +94,7 @@ configured, so filtering doesn't leave the carousel short.
 ### The gauge
 
 The score renders as a half-circle meter with a needle, and the benchmarks as
-native `<progress>` elements — the semantics were already right, so the work was
+native `<progress>` elements - the semantics were already right, so the work was
 styling rather than building. Credentials and the comment count live in theme
 options, so the numbers can be changed without touching code, and each section
 has an off switch for when the API is having a bad day. An outage should cost you
@@ -106,7 +106,7 @@ The support page's problem wasn't information, it was navigation. Everything a
 customer needed was already on the site, arranged the way people who already
 knew where things were had arranged it.
 
-So the page opens with a question — *how can we help you today?* — and five
+So the page opens with a question - *how can we help you today?* - and five
 answers: technical issue, account change, order supplies, submit a meter reading,
 pay an invoice. Each branches, and each branch ends at the specific page that
 resolves it. It's a Vue Flow Form questionnaire, and its entire purpose is to get
@@ -133,8 +133,8 @@ already narrowed to their machine and their computer.
 Two of the troubleshooting articles I wrote for Modern Impressions were later
 published on Experts Exchange, where each has drawn more than 40,000 views:
 
-- [F248 Service Code Errors — Kyocera Printers](https://www.experts-exchange.com/articles/37814/F248-Service-Code-Errors-Kyocera-Printers.html)
-- [SC899-00 Service Code Errors — RICOH / LANIER / SAVIN Printers](https://www.experts-exchange.com/articles/37771/SC899-00-Service-Code-Errors-RICOH-LANIER-SAVIN-Printers.html)
+- [F248 Service Code Errors - Kyocera Printers](https://www.experts-exchange.com/articles/37814/F248-Service-Code-Errors-Kyocera-Printers.html)
+- [SC899-00 Service Code Errors - RICOH / LANIER / SAVIN Printers](https://www.experts-exchange.com/articles/37771/SC899-00-Service-Code-Errors-RICOH-LANIER-SAVIN-Printers.html)
 
 They also sit alongside my community activity and awards on my
 [Experts Exchange profile](https://rdsrc.us/eKmC1R).
@@ -163,7 +163,7 @@ department, a remote-support download page, and a number of forms and widgets.
 
 ## What's still standing
 
-Most of it. As of today the homepage still shows the gauge — 98 — above the
+Most of it. As of today the homepage still shows the gauge - 98 - above the
 benchmark ladder, the testimonial carousel is still turning over live survey
 comments, and knowledge base articles still carry the metadata strip and the
 previous/next navigation.
@@ -171,6 +171,6 @@ previous/next navigation.
 It isn't running my exact code any more. The benchmark list now includes the CEO
 Juice client average, which my version explicitly filtered out, and testimonials
 have grown star ratings my markup never emitted. Somebody has been in there
-since, which is how it should be — the measure of a handover isn't that nothing
+since, which is how it should be - the measure of a handover isn't that nothing
 changed, it's that changing it was possible even if it has meant that the new maintainer has removed any credit to me. The repository is the theme as it
 stood when I handed it over in March 2023.

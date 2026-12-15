@@ -35,7 +35,7 @@ so if something doesn't work here, it likely won't work on the live site either.
 **Exporting only what's yours.** A MyOshi profile is your custom code layered on
 top of a large base stylesheet. Oshi Lab extracts the base from a real profile
 preview, keeps it separate, and makes sure an export contains only the CSS and
-HTML you actually wrote — not the several hundred kilobytes underneath it.
+HTML you actually wrote - not the several hundred kilobytes underneath it.
 
 **Working from the real thing.** Built-in templates approximate MyOshi's
 structure closely enough to design against, but you can paste in a real profile

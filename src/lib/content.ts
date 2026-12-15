@@ -56,8 +56,8 @@ interface DatedEntry {
  *
  * Two rules, whichever reaches further back: always show at least
  * `minEntries` roles, and keep going until the printed history spans at
- * least `minYears`. Conventional advice is 10–15 years — see
- * https://www.monster.com/career-advice/resume/how-far-back-should-resume-go —
+ * least `minYears`. Conventional advice is 10–15 years - see
+ * https://www.monster.com/career-advice/resume/how-far-back-should-resume-go -
  * and both numbers live in src/data/site.json so the window can be retuned
  * without touching this file.
  *
@@ -75,7 +75,7 @@ export function resumeHistory<T extends DatedEntry>(
   const picked: T[] = [];
 
   for (const entry of ordered) {
-    // Stop once both rules are satisfied — never mid-role.
+    // Stop once both rules are satisfied - never mid-role.
     if (picked.length >= minEntries && coversMinimum(picked, minYears, now)) break;
     picked.push(entry);
   }
@@ -100,7 +100,7 @@ interface ArchiveEntry {
  * Archive order: newest year first, then any explicit pin, then id.
  *
  * `order` is a pin *within* a year, not a global sequence, so two projects
- * sharing a value in different years never interact — which is what the old
+ * sharing a value in different years never interact - which is what the old
  * single global integer could not express. Unpinned entries sort after pinned
  * ones in the same year, and the id tiebreak keeps the sequence stable across
  * builds.
@@ -115,7 +115,7 @@ export function byRecency(a: ArchiveEntry, b: ArchiveEntry): number {
 
 /**
  * A year for display. Estimated dates are marked rather than presented as
- * sourced ones — see the `yearApprox` note in the content config.
+ * sourced ones - see the `yearApprox` note in the content config.
  */
 export function formatYear(year: number, approx = false): string {
   return approx ? `c. ${year}` : String(year);

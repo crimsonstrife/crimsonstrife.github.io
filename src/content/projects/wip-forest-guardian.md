@@ -1,7 +1,7 @@
 ---
 title: "WIP - Forest Guardian"
 category: "3d"
-summary: "A made-up enemy — a Forest Guardian — started for a World of Warcraft character design competition. I never finished it in time."
+summary: "A made-up enemy - a Forest Guardian - started for a World of Warcraft character design competition. I never finished it in time."
 track: "independent"
 year: 2012
 media:

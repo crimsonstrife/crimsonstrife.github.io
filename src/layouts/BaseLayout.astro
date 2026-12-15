@@ -31,7 +31,7 @@ interface Props {
   publishedTime?: Date;
   modifiedTime?: Date;
   /**
-   * Keeps a page out of search results. A meta tag is enough here — the
+   * Keeps a page out of search results. A meta tag is enough here - the
    * limitation we hit with `.md` mirrors was that GitHub Pages cannot send an
    * `X-Robots-Tag` HEADER, which only matters for non-HTML files. Nothing sets
    * this today; if you do, exclude the page from the sitemap too so the two
@@ -81,7 +81,7 @@ const personSchema = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} — Blog`} href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} - Blog`} href="/rss.xml" />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
@@ -92,7 +92,7 @@ const personSchema = {
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={imageAlt ?? `${site.name} — ${site.tagline}`} />
+    <meta property="og:image:alt" content={imageAlt ?? `${site.name} - ${site.tagline}`} />
     {ogType === 'article' && publishedTime && (
       <meta property="article:published_time" content={publishedTime.toISOString()} />
     )}
@@ -103,7 +103,7 @@ const personSchema = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content={imageAlt ?? `${site.name} — ${site.tagline}`} />
+    <meta name="twitter:image:alt" content={imageAlt ?? `${site.name} - ${site.tagline}`} />
 
     <meta name="generator" content={Astro.generator} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personSchema)} />

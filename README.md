@@ -19,7 +19,7 @@ npm run preview  # serve the production build locally
 
 ## Adding content
 
-Content is plain files — no CMS, no admin panel. Add a file, push, done.
+Content is plain files - no CMS, no admin panel. Add a file, push, done.
 
 | To add… | Create or edit |
 | --- | --- |
@@ -67,7 +67,7 @@ which requires authentication:
 2. Add it to the repository under **Settings → Secrets and variables →
    Actions** as `CONTRIBUTIONS_TOKEN`.
 
-Without the token the calendar is skipped and the build still succeeds —
+Without the token the calendar is skipped and the build still succeeds -
 see `src/lib/github.ts`, where every network call fails soft.
 
 ### Selected private repositories
@@ -162,7 +162,7 @@ without creating a new Worker version.
 - Add the `CONTRIBUTIONS_TOKEN` secret described above.
 - Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` as GitHub Actions
   secrets for Worker deployments.
-- Confirm the custom domain still resolves — `public/CNAME` carries
+- Confirm the custom domain still resolves - `public/CNAME` carries
   `www.patrickbarnhardt.info`.
 
 ## License

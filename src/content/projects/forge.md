@@ -35,5 +35,5 @@ Laravel 12 on PHP 8.3, Livewire 3 and Jetstream for the interactive surfaces,
 Filament 4 for the admin panel, and Bootstrap 5 alongside Tailwind CSS 4 built
 through Vite. AGPL-3.0.
 
-This is the largest thing I've built on my own — comfortably past eighteen
-hundred commits — and it's still in active development.
+This is the largest thing I've built on my own - comfortably past eighteen
+hundred commits - and it's still in active development.

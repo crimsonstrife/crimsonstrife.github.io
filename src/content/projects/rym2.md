@@ -1,7 +1,7 @@
 ---
 title: "TalentFlow (RYM2)"
 category: "web"
-summary: "My WGU software capstone — a college recruitment platform written in plain PHP with no framework, because the assignment wouldn't let me reach for one."
+summary: "My WGU software capstone - a college recruitment platform written in plain PHP with no framework, because the assignment wouldn't let me reach for one."
 track: "education"
 year: 2024
 order: 7
@@ -17,7 +17,7 @@ links:
 The brief came from a real problem at a real company. When staff visit colleges
 to recruit interns, they collect student details on paper, across several people,
 and someone reconciles it all afterwards. That's a transcription error waiting to
-happen, and because the data lands nowhere useful, follow-up is inconsistent —
+happen, and because the data lands nowhere useful, follow-up is inconsistent -
 the company loses track of people who were interested enough to write their name
 down.
 
@@ -27,16 +27,16 @@ in at the event, and a secured dashboard where staff manage what comes back.
 ## The constraint that shaped it
 
 Everything you'd normally lean on, I couldn't. The application had no access to
-company systems, so no single sign-on and no existing database to build against —
+company systems, so no single sign-on and no existing database to build against -
 authentication, sessions and roles all had to be mine. And no PHP framework: no
 router, no ORM, no migrations, no auth scaffolding, no validation layer. Just PHP
 8.1 and MySQL.
 
 So all of that got written. Request routing, a login system with role-based
 permissions, database access, form handling and validation, file uploads, an
-activity log, email confirmation over SMTP. Front-end libraries were allowed —
+activity log, email confirmation over SMTP. Front-end libraries were allowed -
 Bootstrap and jQuery for the interface, Chart.js for graphs, Leaflet for mapping
-school locations — but nothing that would do the server-side thinking for me.
+school locations - but nothing that would do the server-side thinking for me.
 
 It's the single most useful thing the degree made me do. Frameworks solve real
 problems, and you understand which problems a lot better after a few months of
@@ -44,7 +44,7 @@ solving them yourself, badly, at three in the morning.
 
 ## What it does
 
-Students register without an account — the form is mobile-responsive because it's
+Students register without an account - the form is mobile-responsive because it's
 filled in standing up at a table. Staff sign in to manage students, schools,
 events, jobs and internships, and the degree taxonomy behind them (programs,
 majors, subjects, degree levels). Reports run queries over the collected data,

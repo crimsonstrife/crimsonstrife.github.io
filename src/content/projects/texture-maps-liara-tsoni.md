@@ -1,7 +1,7 @@
 ---
 title: "Texture Maps: Liara T'Soni"
 category: "textures"
-summary: "Texture maps for my Liara T'Soni model, painted from scratch — some in Photoshop, some directly onto the mesh in Mudbox."
+summary: "Texture maps for my Liara T'Soni model, painted from scratch - some in Photoshop, some directly onto the mesh in Mudbox."
 track: "education"
 year: 2012
 yearApprox: true

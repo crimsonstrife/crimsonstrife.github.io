@@ -14,8 +14,8 @@ links:
 UE Twitch Native began as the viewer-interaction layer for
 [One Man's Poison](/projects/one-mans-poison/). The immediate goal is to let a
 streamer connect the game to Twitch and map custom Channel Point rewards to
-events inside Unreal. The longer-term goal is a broader set of audience tools —
-including polls and choices that can influence what happens in the game —
+events inside Unreal. The longer-term goal is a broader set of audience tools -
+including polls and choices that can influence what happens in the game -
 without coupling those features directly to the game's core systems.
 
 The plugin is deliberately reusable rather than a collection of

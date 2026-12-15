@@ -7,7 +7,7 @@ import site from '../data/site.json';
  * The five-second read, for someone skimming a stack of candidates who is not
  * going to scroll to the résumé. Every figure here is derived from the same
  * collections the résumé renders from, so the strip cannot drift out of sync
- * with the sections it links into — adding a certification updates the count
+ * with the sections it links into - adding a certification updates the count
  * without anyone remembering to.
  */
 const byOrder = (a: { data: { order: number } }, b: { data: { order: number } }) =>
@@ -27,7 +27,7 @@ const blocks = [
     label: 'Currently',
     headline: current?.title ?? 'Software developer',
     detail: current
-      ? `${current.organization.split('—')[0].trim()} · ${yearsInField} combined years in IT and software`
+      ? `${current.organization.split('-')[0].trim()} · ${yearsInField} combined years in IT and software`
       : undefined,
     href: '#resume',
     cue: 'Full history',

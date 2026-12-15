@@ -1,7 +1,7 @@
 ---
 title: "Infographic: Legacy Games"
 category: "branding"
-summary: "An infographic explaining what the studio was and where it meant to go, from back when it was still called Legacy Games — before the rebrand to Helical Games."
+summary: "An infographic explaining what the studio was and where it meant to go, from back when it was still called Legacy Games - before the rebrand to Helical Games."
 track: "independent"
 year: 2012
 yearApprox: true

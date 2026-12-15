@@ -1,7 +1,7 @@
 ---
 title: "Klip-Stitcher"
 category: "tools"
-summary: "A desktop app that stitches a folder of sequentially-named recording clips back into one continuous file — built after OBS quietly split a three-hour stream into hundreds of thirty-second fragments."
+summary: "A desktop app that stitches a folder of sequentially-named recording clips back into one continuous file - built after OBS quietly split a three-hour stream into hundreds of thirty-second fragments."
 track: "independent"
 year: 2026
 order: 6
@@ -17,7 +17,7 @@ links:
 
 I streamed for about three hours on Twitch with the plan of handing the
 recording to an editor to cut down for YouTube. When I went looking for the
-file, there wasn't one — I'd misconfigured OBS, and instead of a single
+file, there wasn't one - I'd misconfigured OBS, and instead of a single
 recording I had several hundred clips of roughly thirty seconds each. Nobody
 was going to accept that for editing without serious costs.
 
@@ -37,8 +37,8 @@ but most of the work was ultimately about figuring out how the required librarie
 
 ## What it actually does
 
-It reads a folder, identifies video files by extension, and — when the files
-follow a sequential naming scheme — orders them and excludes anything that
+It reads a folder, identifies video files by extension, and - when the files
+follow a sequential naming scheme - orders them and excludes anything that
 doesn't match the pattern. It reads each clip's metadata and shows a
 compatibility matrix across the set, so you can see up front whether the clips
 can be stream-copied straight through, whether they're safe to remux to MP4, or
@@ -50,7 +50,7 @@ VOD markers.
 
 There's no AI anywhere in it, and it isn't an editor. It won't rescue a set of
 clips that were never contiguous, and it will not trim fade-in or fade-out
-frames at the ends of clips — if your recording has them, they stay in. The
+frames at the ends of clips - if your recording has them, they stay in. The
 sequence detection is a convenience: a human still has to look
 at the list and confirm the right files are in the right order before anything
 gets written.

@@ -14,7 +14,7 @@ links:
   live: "https://ompgame.com"
 ---
 
-The public site for [One Man's Poison](/projects/one-mans-poison/) — design and
+The public site for [One Man's Poison](/projects/one-mans-poison/) - design and
 build, all mine. It carries the game's marketing pages, but most of it is closer
 to an application than a brochure.
 
@@ -30,7 +30,7 @@ what the public sees tracks the actual project board rather than a page I have
 to remember to update.
 
 **A feedback system with passwordless sign-in.** Email-link auth, submission and
-posting flows — a real authenticated feature on a statically-hosted site. 
+posting flows - a real authenticated feature on a statically-hosted site. 
 This is currently not active, but will release alongside the game.
 
 **Story and cast as structured content.** Characters, subjects, cast, and team are
@@ -38,7 +38,7 @@ content collections with their own generated routes, so the story section grows
 by adding files, just pop a new .md file in and build.
 
 **The details that usually get skipped.** An accessibility dock, a soundtrack
-player, a content-warnings page, and a full policy suite — EULA, privacy, terms,
+player, a content-warnings page, and a full policy suite - EULA, privacy, terms,
 cookies, and content guidelines.
 
 ## Built with

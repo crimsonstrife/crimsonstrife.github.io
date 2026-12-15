@@ -60,7 +60,7 @@ the project honestly stands right now.
 ## My role is bigger than the code
 
 I'm the project lead, the designer, and, so far, the only developer. All the
-gameplay programming in C++ and Blueprint is mine — inventory, interaction,
+gameplay programming in C++ and Blueprint is mine - inventory, interaction,
 combat, animation, input, and the framework underneath them. I also own the
 technical architecture, game design, production planning, art direction, platform
 work, and the public website.
@@ -120,7 +120,7 @@ removing the horror.
 ## How the project is put together
 
 The game builds as three C++ modules rather than one. `OneMansPoison` holds the
-runtime — characters, components, subsystems, AI, animation. `OneMansPoisonInput`
+runtime - characters, components, subsystems, AI, animation. `OneMansPoisonInput`
 is separate because input turned out to need its own lifetime and its own
 platform-specific data. `OneMansPoisonEditor` holds everything that only exists
 while the editor is open, so none of it can leak into a shipping build.
@@ -166,8 +166,8 @@ inventory opens. I wrote more about the tradeoff in
 [What's in an Inventory?](https://ompgame.com/blog/whats-in-an-inventory/).
 
 The widgets don't poll the inventory. The component publishes a change event for
-every operation that can move an item — added, removed, amount changed, moved,
-resized, equipped, loaded — and the UI subscribes to the ones it cares about.
+every operation that can move an item - added, removed, amount changed, moved,
+resized, equipped, loaded - and the UI subscribes to the ones it cares about.
 That keeps the grid, the shortcut bar, and the equipment panel consistent without
 any of them knowing about each other, and it means a system that isn't UI at all
 (a save or load for instance) updates the interface for free.
@@ -181,8 +181,8 @@ the same feature.
 The character runs on a custom anim instance that resolves locomotion, aiming,
 overlay states, and the transitions between them, backed by a struct library that
 keeps the tuning data out of the graph. Alongside it are bespoke notifies and
-notify states — footsteps that pick a surface, camera shake, grounded entry,
-early blend-out, movement actions, and overlay override — so animation events
+notify states - footsteps that pick a surface, camera shake, grounded entry,
+early blend-out, movement actions, and overlay override - so animation events
 drive gameplay rather than being decorated by it.
 
 Much of this is likely to be reworked since the move to UE5 from UE4 changed some things, but the current system as implemented does function.

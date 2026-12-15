@@ -27,7 +27,7 @@ const ARCHIVE_BATCH_SIZE = 8;
 
 /**
  * Pre-resolve each tile's lightbox payload at build time so the dialog only
- * has to read data attributes — no client-side asset resolution.
+ * has to read data attributes - no client-side asset resolution.
  */
 const tiles = await Promise.all(
   projects.map(async (project) => {
@@ -305,7 +305,7 @@ const tiles = await Promise.all(
     clip-path: polygon(0 0, 100% 0, 100% calc(100% - 0.9rem), calc(100% - 0.9rem) 100%, 0 100%);
   }
 
-  /* Nothing to open and nowhere to go — don't promise a click. */
+  /* Nothing to open and nowhere to go - don't promise a click. */
   .tile.inert {
     cursor: default;
   }

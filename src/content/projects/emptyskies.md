@@ -18,13 +18,13 @@ links:
   live: "https://sketchfab.com/models/0fd0ecd809964811984f67d5b04ba0d5"
 ---
 The brief on these assignments was efficient low-poly modeling, against a
-budget of a thousand triangles. Empty Skies — Tri-Edge's dagger from the *.hack*
-series — is an awkward shape to spend that budget on, because nearly everything
+budget of a thousand triangles. Empty Skies - Tri-Edge's dagger from the *.hack*
+series - is an awkward shape to spend that budget on, because nearly everything
 that makes it recognisable lives in the silhouette: splayed blades, a hooked
 guard, and gaps you look straight through. Outline is exactly where triangles
 have to go, so there aren't many left over.
 
-The finished mesh came in at 723. The wireframe is the part worth looking at —
+The finished mesh came in at 723. The wireframe is the part worth looking at -
 density concentrated where the silhouette actually changes direction, long flat
 spans anywhere the shape reads as straight, and no interior detail at all.
 

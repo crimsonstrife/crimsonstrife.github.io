@@ -1,7 +1,7 @@
 ---
 title: "CEO Juice API Connector"
 category: "web"
-summary: "A WordPress plugin that lifts the CEO Juice integration out of one company's theme and makes it configurable — settings, credential storage, and a cache so a dealer's Net Promoter Score doesn't cost an API call on every page view."
+summary: "A WordPress plugin that lifts the CEO Juice integration out of one company's theme and makes it configurable - settings, credential storage, and a cache so a dealer's Net Promoter Score doesn't cost an API call on every page view."
 track: "professional"
 year: 2022
 yearApprox: true
@@ -32,7 +32,7 @@ screen nobody can find is the same as no settings screen.
 The caching is the part that mattered most. The theme version called the API
 every request; here PHPFastCache sits in front of it with a configurable duration
 and a unit selector, so you can type "4" and pick hours rather than doing
-arithmetic in your head. The value is clamped between a minute and a day — long
+arithmetic in your head. The value is clamped between a minute and a day - long
 enough to be worth caching, short enough that a score is never badly stale.
 
 It fails loudly rather than quietly. If the customer number or API code is
@@ -43,7 +43,7 @@ carries on with caching disabled instead of fataling.
 ## What it doesn't do
 
 The `[ceo_nps_score]` shortcode is registered, accepts its `meter_style` and
-`display_type` attributes, and then does nothing — the rendering body was never
+`display_type` attributes, and then does nothing - the rendering body was never
 written. I left Modern Impressions in March 2023 and the plugin stopped at the
 scaffolding.
 

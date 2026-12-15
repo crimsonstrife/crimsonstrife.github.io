@@ -5,7 +5,7 @@ import tagRegistry from './data/tags.json';
 
 /**
  * Project tags are a controlled vocabulary, not free text. They were free text
- * until Sept 2026 and drifted to 110 labels across 68 projects — `PHP 8.3`,
+ * until Sept 2026 and drifted to 110 labels across 68 projects - `PHP 8.3`,
  * `PHP 8.1`, `PHP 7.3+` and `PHP` were four separate tags
  * Frontmatter carries the human-readable LABEL ("C++"); `src/data/tags.json`
  * maps that to the URL slug. Adding a tag means adding a row there first.
@@ -88,7 +88,7 @@ const projects = defineCollection({
        */
       order: z.number().int().nonnegative().optional(),
       /**
-       * Marks the project for the full-width feature panel above the gallery —
+       * Marks the project for the full-width feature panel above the gallery -
        * the 2017 site's "showbox". Only the first featured project renders.
        */
       featured: z.boolean().default(false),
@@ -226,7 +226,7 @@ const timelineEntry = z.object({
   /**
    * Machine-readable bounds for the same span `period` describes in prose.
    * `end` omitted means the role is current. These drive the printable
-   * résumé's history window and the structured data — `period` stays the
+   * résumé's history window and the structured data - `period` stays the
    * only thing rendered.
    */
   start: z.string().regex(/^\d{4}(-\d{2})?$/, 'Expected YYYY or YYYY-MM'),
@@ -274,7 +274,7 @@ const certifications = defineCollection({
       issuer: z.string().optional(),
       issued: z.string().regex(/^\d{4}-\d{2}$/, 'Expected a YYYY-MM month'),
       /**
-       * Lapsed credentials stay on the site — the training still counts — and
+       * Lapsed credentials stay on the site - the training still counts - and
        * are labeled as expired rather than removed.
        */
       expires: z.string().regex(/^\d{4}-\d{2}$/, 'Expected a YYYY-MM month').optional(),
@@ -308,7 +308,7 @@ const skills = defineCollection({
     items: z.array(z.string()).min(1),
     /**
      * The subset to print at /resume. A printed résumé is read in about six
-     * seconds, so it wants the relevant dozen rather than the honest seventy —
+     * seconds, so it wants the relevant dozen rather than the honest seventy -
      * but the site keeps the full list, because the full list is true. Omit
      * this and the group prints every item in `items`.
      */

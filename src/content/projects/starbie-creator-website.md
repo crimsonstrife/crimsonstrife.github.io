@@ -65,4 +65,4 @@ The custom 404 page turns a dead end into a small extension of the brand. Its ov
 
 ## Where it stands
 
-The site is currently statically generated and deployed from its public repository through GitHub Actions and GitHub Pages. Its component system, main routes, responsive shell, editing workflow, and initial content are online at the temporary project URL. Again, depending on when you're viewing this, the remaining work is primarily editorial—expanding the work archive and completing the eventual custom-domain launch—so the portfolio entry is marked as an ongoing project at time of writing.
+The site is currently statically generated and deployed from its public repository through GitHub Actions and GitHub Pages. Its component system, main routes, responsive shell, editing workflow, and initial content are online at the temporary project URL. Again, depending on when you're viewing this, the remaining work is primarily editorial-expanding the work archive and completing the eventual custom-domain launch-so the portfolio entry is marked as an ongoing project at time of writing.

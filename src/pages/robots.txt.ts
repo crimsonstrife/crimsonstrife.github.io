@@ -44,7 +44,7 @@ export const GET: APIRoute = ({ site }) => {
     'Allow: /',
     '',
     '# Search and assistant crawlers: allowed. Being readable by these is the',
-    '# whole point — they decide whether this site can be cited in an answer.',
+    '# whole point - they decide whether this site can be cited in an answer.',
     ...SEARCH_AND_ASSISTANT.flatMap((agent) => [`User-agent: ${agent}`, 'Allow: /']),
     '',
     '# Training crawlers: also allowed. Listed separately because this is a',

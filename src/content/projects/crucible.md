@@ -1,7 +1,7 @@
 ---
 title: "Crucible SCM"
 category: "web"
-summary: "A self-hosted Git platform built for game teams — LFS with pluggable backends, file locking, engine-aware policies, and an Unreal Engine plugin that puts it in the editor's revision control menu."
+summary: "A self-hosted Git platform built for game teams - LFS with pluggable backends, file locking, engine-aware policies, and an Unreal Engine plugin that puts it in the editor's revision control menu."
 track: "independent"
 year: 2025
 order: 5
@@ -27,7 +27,7 @@ Crucible is a self-hosted platform that builds those conventions into the server
 ## What it does
 
 Repository hosting over SSH and HTTP, organisations with role-based access, and
-pull requests with several merge strategies — the ordinary parts. The parts that
+pull requests with several merge strategies - the ordinary parts. The parts that
 exist because of game work: Git LFS with pluggable storage backends (local disk
 or S3), chunked and TUS uploads so multi-gigabyte assets survive the trip,
 and file locking with automatic expiration, because a lock nobody released is
@@ -45,8 +45,8 @@ organisations get storage quotas.
 Version control that lives in a browser is version control artists route around,
 so there's a companion Unreal Engine plugin: a source control provider that
 registers with UE's own Revision Control subsystem, the same place Perforce and
-Git appear. It splits into three modules — a runtime, an editor module holding
-settings and the HTTP client, and the provider implementation — and works by
+Git appear. It splits into three modules - a runtime, an editor module holding
+settings and the HTTP client, and the provider implementation - and works by
 combining local Git CLI operations with Crucible's own API for the server-side
 concerns like locking and engine detection.
 

@@ -3,7 +3,7 @@
  *
  * The 2017 site did both of these client-side: the repo list burned the
  * visitor's 60-requests-per-hour unauthenticated quota, and the contribution
- * calendar scraped GitHub's profile HTML — which is why it stopped working.
+ * calendar scraped GitHub's profile HTML - which is why it stopped working.
  *
  * Every function here fails soft. A rate limit, a missing token or no network
  * returns empty data and the section quietly renders less; it never fails the
@@ -290,7 +290,7 @@ const CONTRIBUTIONS_QUERY = `
  */
 export async function fetchContributions(): Promise<Contributions | null> {
   if (!token) {
-    console.warn('[github] no CONTRIBUTIONS_TOKEN — skipping contribution calendar');
+    console.warn('[github] no CONTRIBUTIONS_TOKEN - skipping contribution calendar');
     return null;
   }
 
