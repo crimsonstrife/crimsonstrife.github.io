@@ -1,0 +1,14 @@
+{
+  "name": "patrick-barnhardt-contact",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "cf": "^1.4.0"
+  },
+  "scripts": {
+    "deploy": "cf deploy",
+    "dev": "cf dev",
+    "build": "cf build",
+    "cf-typegen": "cf workers types"
+  }
+}
